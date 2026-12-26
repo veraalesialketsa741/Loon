@@ -1,0 +1,26 @@
+#!name = iScreen 会员解锁 v7
+#!desc = iScreen（我的桌面）v7：修复 /configs2/default——清空 pop_list 等弹窗列表、把 ad_group_configs 所有广告位 rate 归零，并继续改写 /configs 与 /user/info*
+#!author = ooojoker
+#!homepage = https://github.com/veraalesialketsa741/Loon/tree/main/plugins/iscreen
+#!date = 2026-12-26
+#!tag = iScreen,会员解锁
+#!type = normal
+
+[Script]
+
+# 全站 kuso.xyz：/configs 与 /configs2/default 走配置改写；其余接口（/user/info*、/user/infos、/widget/* 等）递归改会员字段
+http-response ^https?:\/\/[^\/]*kuso\.xyz\/ script-path=https://cdn.jsdelivr.net/gh/veraalesialketsa741/Loon@main/plugins/iscreen/iScreen.kuso.js,requires-body=true,max-size=0,timeout=30,tag=iScreen全站解锁
+
+# 收据校验：实测 App 是否在客户端直连苹果 verifyReceipt，命中则返回伪造的有效订阅
+http-response ^https?:\/\/(buy|sandbox)\.itunes\.apple\.com\/verifyReceipt script-path=https://cdn.jsdelivr.net/gh/veraalesialketsa741/Loon@main/plugins/iscreen/iScreen.receipt.js,requires-body=true,max-size=0,timeout=30,tag=iScreen收据校验
+
+[Rewrite]
+
+# v4 故意注释掉 pay-check 拦截：之前抓包“0 条”有可能是被 reject-dict 在 Loon 本地吞掉，看不到 App 到底有没有调用。
+# 放行后若抓到 pay.kuso.xyz/pay/pay-check，把它的请求/响应发我，再决定是 Mock 还是继续拦截。
+# ^https?:\/\/pay\.kuso\.xyz\/pay\/pay-check reject-dict
+
+[MitM]
+
+# *.kuso.xyz 覆盖 cs / hzm / pay / csg 等子域；itunes 两个域用于观察收据校验
+hostname = *.kuso.xyz, cs.kuso.xyz, pay.kuso.xyz, hzm.kuso.xyz, buy.itunes.apple.com, sandbox.itunes.apple.com
