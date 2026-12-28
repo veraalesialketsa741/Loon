@@ -1,5 +1,5 @@
-#!name = iScreen 会员解锁 v9
-#!desc = iScreen（我的桌面）v9：请求侧改写 op_seq 等表单内嵌 JSON 的 is_vip/vip_type（加上 v8 的 url vip=1 与 v7 全部配置/弹窗/广告改写）
+#!name = iScreen 会员解锁 v9.1
+#!desc = iScreen（我的桌面）v9.1：回滚 v9 的请求体 op_seq 改写（会导致主题页打不开），仅保留 URL vip=0→1 与 v7/v8 全部配置/弹窗/广告/会员字段改写
 #!author = ooojoker
 #!homepage = https://github.com/veraalesialketsa741/Loon/tree/main/plugins/iscreen-v8
 #!date = 2026-12-28
